@@ -2,48 +2,46 @@
 <html lang="de">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Heiko Training Sync</title>
-    <!-- Firebase SDK -->
     <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-        import { getFirestore, doc, getDoc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-app.js";
+        import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-firestore.js";
 
-        // --- HIER DEINE FIREBASE KONFIGURATION EINTRAGEN ---
+        // HIER DEINE DATEN AUS FIREBASE EINTRAGEN
         const firebaseConfig = {
-            apiKey: "DEIN_API_KEY",
-            authDomain: "DEIN_PROJEKT.firebaseapp.com",
-            projectId: "DEIN_PROJEKT_ID",
-            storageBucket: "DEIN_PROJEKT.appspot.com",
-            messagingSenderId: "DEINE_ID",
-            appId: "DEINE_APP_ID"
+            apiKey: "AIzaSyC3E7Ye7jVa-JYOJVjVAS-Q8eLJDhuFDhw",
+            authDomain: "fitness-c4e6a.firebaseapp.com",
+            projectId: "fitness-c4e6a",
+            storageBucket: "fitness-c4e6a.firebasestorage.app",
+            messagingSenderId: "288382831615",
+            appId: "1:288382831615:web:615a1f75de43c68aac35ca"
         };
 
         const app = initializeApp(firebaseConfig);
         const db = getFirestore(app);
-        
-        // Synchronisation-Logik
-        async function syncData(data) {
-            await setDoc(doc(db, "users", "heiko_training"), data);
-        }
 
-        // Bei Start Daten aus Cloud laden
-        onSnapshot(doc(db, "users", "heiko_training"), (doc) => {
+        // Globale Sync-Funktion
+        window.syncToCloud = async (data) => {
+            await setDoc(doc(db, "training", "heiko_data"), data);
+        };
+
+        // Daten von Cloud laden (wird beim Start gerufen)
+        onSnapshot(doc(db, "training", "heiko_data"), (doc) => {
             if (doc.exists()) {
                 window.S = doc.data();
-                render(); // App neu zeichnen, wenn Daten vom Server kommen
+                if(typeof render === 'function') render();
             }
         });
     </script>
     <style>
-        /* ... Hier dein bestehendes CSS einfügen ... */
+        /* DEIN CSS HIER EINBAUEN (aus dem ersten Code-Block) */
     </style>
 </head>
 <body>
     <div id="root"></div>
     <script>
-        // Deine App-Logik hier... 
-        // WICHTIG: Ersetze überall 'saveS(S)' durch 'syncData(S)'
+        // DEIN JAVASCRIPT HIER EINBAUEN
+        // WICHTIG: Suche nach 'saveS(S)' und ersetze es durch 'window.syncToCloud(S)'
     </script>
 </body>
 </html>
